@@ -1,0 +1,7 @@
+engine/
+prep/
+output/
+.work/
+__pycache__/
+assets/fonts/*.ttf
+*.pyc
