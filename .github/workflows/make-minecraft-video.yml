@@ -65,7 +65,7 @@ jobs:
         run: |
           [[ "$SCRIPT" =~ ^scripts/[A-Za-z0-9._-]+\.txt$ ]] || { echo "::error::script must look like scripts/name.txt"; exit 1; }
           test -f "$SCRIPT" || { echo "::error::$SCRIPT not found"; exit 1; }
-          ls voice/ref.* engine/voice/ref.* >/dev/null 2>&1 || { echo "::error::No voice sample found (voice/ref.m4a here, or engine/voice/ref.* in yuki-video)."; exit 1; }
+          compgen -G 'voice/ref.*' >/dev/null || compgen -G 'engine/voice/ref.*' >/dev/null || { echo "::error::No voice sample found (voice/ref.m4a here, or engine/voice/ref.* in yuki-video)."; exit 1; }
           [[ "$SEED" =~ ^[0-9]{1,6}$ ]] || SEED=0
           pip install -q -r engine/requirements.txt -r requirements.txt
           NAME=$(basename "${SCRIPT%.txt}")
