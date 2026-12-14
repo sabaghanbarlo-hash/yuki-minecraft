@@ -1,6 +1,6 @@
 """Minecraft-style captions, copied from the reference video:
 
-  * short caption chunks (2-6 words, one or two lines), ALL CAPS, centred a little above the middle of the picture
+  * short caption chunks (2-6 words, one or two lines), ALL CAPS, centred near the bottom of the picture
   * Minecraft pixel font, white with a dark drop shadow one pixel (font pixel) down and right
   * one keyword per chunk in Minecraft yellow (#FFFF55, shadow #3F3F15); numbers / "2-MINUTE" style words are yellow too
   * the text pops in at once and goes away at once (no fades), blank between sentences
@@ -12,7 +12,7 @@ from . import font as F
 
 WHITE, WHITE_SH = (255, 255, 255), (63, 63, 63)          # Minecraft's formatting codes: white and its shadow
 YELLOW, YELLOW_SH = (255, 255, 85), (63, 63, 21)
-Y_CENTER = 0.49                                           # vertical centre of the caption block (fraction of the picture height)
+Y_BOTTOM = 0.90                                           # bottom edge of the caption block (fraction of the picture height)
 MAX_W = 0.86                                              # widest a line may be (fraction of the picture width)
 
 STOP = set("""a an the and or but so if then than that this those these there here is are was were be been being am do does did done have has had
@@ -127,7 +127,7 @@ def render(words, hl, width, height):
     paint(yel & ~white, YELLOW, YELLOW_SH)
     img = F.upscale(img, scale)
     h, w = img.shape[:2]
-    return img, (width - w) // 2, int(height * Y_CENTER - h / 2)
+    return img, (width - w) // 2, int(height * Y_BOTTOM - h)
 
 
 # ------------------------------------------------------------------ timing
